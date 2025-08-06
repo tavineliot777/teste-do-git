@@ -3,6 +3,7 @@ package dev.java10x.CRUD.Emakers.Service;
 import dev.java10x.CRUD.Emakers.Model.Pessoa;
 import dev.java10x.CRUD.Emakers.Repository.PessoaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -12,9 +13,16 @@ public class PessoaService {
     @Autowired
     private PessoaRepository pessoaRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     public List <Pessoa> lista() {return pessoaRepository.findAll();}
 
-    public Pessoa adicionar(Pessoa pessoa){return  pessoaRepository.save(pessoa);}
+    public Pessoa adicionar(Pessoa pessoa) {
+        String senhaCriptografada = passwordEncoder.encode(pessoa.getSenha());
+        pessoa.setSenha(senhaCriptografada);
+        return pessoaRepository.save(pessoa);
+    }
 
     public Pessoa atualizarService(Long id, Pessoa pessoaNova){return pessoaRepository.findById(id).map(PessoaExistente ->{
 

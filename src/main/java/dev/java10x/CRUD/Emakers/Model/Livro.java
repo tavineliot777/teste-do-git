@@ -2,6 +2,10 @@ package dev.java10x.CRUD.Emakers.Model;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 @Entity
 @Table(name = "livros")
 public class Livro {
@@ -27,6 +31,9 @@ public class Livro {
     public void setId(Long id){
         this.id = id;
     }
+
+    @ManyToMany(mappedBy = "livros")
+    private Set<Pessoa> pessoas = new HashSet<>();
 
     public String getTitulo() {
         return Titulo;
